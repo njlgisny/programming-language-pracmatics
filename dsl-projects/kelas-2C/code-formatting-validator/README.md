@@ -55,25 +55,12 @@ DSL ini dirancang untuk digunakan oleh pengguna yang ingin menentukan aturan for
 **Contoh rancangan sintaks:**
 
 ```
-start: "format" LANGUAGE "{" rule+ "}"
- 
-?rule: indentation_rule
-     | max_line_rule
-     | trailing_rule
- 
-indentation_rule: "indentation" ":" "spaces" INT
- 
-max_line_rule: "max_line_length" ":" INT
- 
-trailing_rule: "trailing_whitespace" ":" BOOL
- 
-LANGUAGE: "python"
- 
-BOOL: "true" | "false"
- 
-%import common.INT
-%import common.WS
-%ignore WS
+plaintext
+format python {
+    indentation: spaces 4
+    max_line_length: 79
+    trailing_whitespace: false
+}
 ```
 
 Konfigurasi tersebut merupakan contoh rancangan awal yang memungkinkan pengguna menentukan aturan formatting source code Python.
