@@ -41,7 +41,7 @@ format python {
 
 **Hasil yang diharapkan:**
 
-Konfigurasi diterima karena menggunakan struktur sintaks yang benar dan seluruh aturan wajib telah didefinisikan dengan nilai yang sesuai.
+Konfigurasi berhasil dikenali oleh parser karena menggunakan struktur sintaks yang sesuai dengan grammar DSL. Pemeriksaan kelengkapan dan nilai aturan dilakukan pada tahap semantic analysis.
 
 ### B. Test Case Invalid
 
@@ -241,14 +241,16 @@ print(name)
 
 Source code ditandai memiliki pelanggaran trailing whitespace karena terdapat spasi setelah karakter terakhir pada baris pertama.
 
+Catatan: Pada baris pertama terdapat 4 karakter spasi setelah tanda kutip penutup. Spasi tersebut merupakan trailing whitespace yang sengaja ditambahkan untuk pengujian.
+
 ## 5. Format Pencatatan Hasil Pengujian
 
 Hasil pengujian akan dicatat menggunakan format berikut:
 
 | ID Test Case | Jenis Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
-| TC-DSL-01 | Konfigurasi valid | Diterima | Belum diuji | Pending |
-| TC-DSL-02 | Bahasa tidak dikenali | Ditolak | Belum diuji | Pending |
+| TC-DSL-01 | Konfigurasi valid | Diterima | Konfigurasi Python berhasil diparsing. | Passed |
+| TC-DSL-02 | Bahasa tidak dikenali | Ditolak | Konfigurasi Java ditolak oleh parser. | Passed |
 | TC-DSL-03 | Indentasi bernilai nol | Ditolak | Belum diuji | Pending |
 | TC-DSL-04 | Panjang baris bernilai nol | Ditolak | Belum diuji | Pending |
 | TC-DSL-05 | Boolean tidak valid | Ditolak | Belum diuji | Pending |
@@ -264,8 +266,10 @@ Hasil pengujian akan dicatat menggunakan format berikut:
 
 ## 6. Catatan Pengujian
 
-Seluruh test case pada dokumen ini merupakan rancangan pengujian awal.
+Test case pada dokumen ini mencakup pengujian konfigurasi DSL dan formatting source code Python.
 
-Pengujian konfigurasi DSL akan dilakukan setelah grammar dan semantic analysis diimplementasikan. Sementara itu, pengujian source code Python akan dilakukan setelah validator formatting selesai dikembangkan.
+Pengujian awal konfigurasi DSL telah dilakukan menggunakan parser Lark. Hasil pengujian menunjukkan bahwa konfigurasi dengan deklarasi `format python` berhasil diparsing, sedangkan konfigurasi dengan deklarasi `format java` ditolak karena tidak sesuai dengan grammar.
 
-Hasil aktual akan diperbarui berdasarkan hasil eksekusi program, bukan hanya berdasarkan hasil yang diharapkan.
+Pengujian semantic analysis dan validasi formatting source code Python belum dilakukan karena fitur tersebut masih dalam tahap pengembangan.
+
+Hasil aktual setiap test case akan diperbarui berdasarkan hasil eksekusi program.
