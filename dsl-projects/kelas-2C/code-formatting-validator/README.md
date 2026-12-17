@@ -68,9 +68,11 @@ Konfigurasi tersebut merupakan contoh rancangan awal yang memungkinkan pengguna 
 
 Bagian ini berisi grammar DSL menggunakan format Lark untuk menentukan struktur dan aturan sintaks konfigurasi DSL.
 
-Grammar akan digunakan oleh parser untuk mengenali deklarasi bahasa pemrograman dan aturan formatting yang ditentukan oleh pengguna.
+Grammar digunakan oleh parser untuk mengenali deklarasi bahasa pemrograman dan aturan formatting yang ditentukan oleh pengguna.
 
-**Status:** Draft grammar akan disusun dan diuji pada tahap perancangan.
+Pada tahap awal, grammar telah dibuat menggunakan Lark dan berhasil diuji untuk mem-parsing konfigurasi dengan deklarasi bahasa Python serta menolak deklarasi bahasa yang tidak sesuai.
+
+Status: Grammar awal telah diimplementasikan dan berhasil diuji menggunakan parser Lark.
 
 ## 6. Rules dan Semantic Analysis
 
@@ -112,7 +114,7 @@ Secara umum, proses implementasi meliputi:
 5. Menerapkan aturan formatting terhadap source code.
 6. Menampilkan hasil validasi beserta informasi pelanggaran yang ditemukan.
 
-**Status:** Belum memasuki implementasi validator final.
+**Status:** Implementasi awal menggunakan Python dan Lark telah berhasil dilakukan untuk membaca dan mem-parsing konfigurasi DSL. Validator formatting belum selesai diimplementasikan.
 
 ## 8. Pengujian
 
@@ -123,19 +125,19 @@ Pengujian mencakup dua jenis test case:
 - **Test Case Valid:** Konfigurasi dan source code Python yang sudah sesuai dengan aturan formatting.
 - **Test Case Invalid:** Konfigurasi atau source code Python yang memiliki pelanggaran terhadap aturan formatting.
 
-Hasil pengujian nantinya akan mencakup konfigurasi DSL, source code yang diuji, hasil validasi, dan keterangan kesalahan yang ditemukan.
+Pada tahap awal, pengujian parser dilakukan menggunakan dua konfigurasi, yaitu konfigurasi dengan deklarasi bahasa Python dan konfigurasi dengan deklarasi bahasa Java.
 
-**Status:** Test cases dan hasil pengujian akan disusun setelah implementasi awal tersedia.
+Hasil pengujian awal menunjukkan bahwa konfigurasi Python berhasil diparsing, sedangkan konfigurasi Java ditolak karena tidak sesuai dengan grammar yang telah ditentukan.
+
+**Status:** Rancangan test cases telah dibuat dan pengujian awal parser berhasil dilakukan. Pengujian semantic analysis dan formatting source code masih dalam tahap pengembangan.
 
 ## 9. Kesimpulan
 
 Proyek ini dirancang untuk menghasilkan DSL yang dapat digunakan dalam pengaturan dan pemeriksaan formatting source code Python berdasarkan standar PEP 8.
 
-Melalui penggunaan Python, Lark, dan Tree-sitter, proyek ini diharapkan dapat membantu pengguna menentukan aturan formatting melalui konfigurasi khusus dan memeriksa kesesuaian source code berdasarkan aturan tersebut.
+Melalui penggunaan Python dan Lark, konfigurasi DSL dapat dirancang dan diproses menggunakan parser. Pada tahap awal, grammar telah berhasil diuji untuk mengenali konfigurasi dengan deklarasi bahasa Python dan menolak deklarasi bahasa yang tidak sesuai.
 
-Pengembangan selanjutnya mencakup penyelesaian grammar, semantic analysis, implementasi validator, dan pengujian.
-
-Keterbatasan awal DSL terletak pada ruang lingkup aturan formatting yang diterapkan, yaitu indentation, maximum line length, dan trailing whitespace. Aturan lainnya dapat dikembangkan lebih lanjut sesuai kebutuhan.
+Keterbatasan awal DSL terletak pada ruang lingkup aturan formatting yang diterapkan, yaitu indentation, maximum line length, dan trailing whitespace. Pengembangan selanjutnya mencakup semantic analysis, implementasi validator, serta pengujian source code Python.
 
 ## 10. Referensi
 
