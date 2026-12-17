@@ -247,11 +247,11 @@ format python {
 
 Konfigurasi dapat dikenali secara sintaks, tetapi ditolak pada tahap semantic analysis karena aturan trailing whitespace belum didefinisikan.
 
-### 6.5 Pengujian Parser yang Telah Dilakukan
+### 6.5 Rencana Pengujian Parser
 
 Pada pengujian awal menggunakan Lark, terdapat dua konfigurasi yang diuji:
 
-1. Konfigurasi dengan deklarasi `format python` berhasil diparsing.
+1. Konfigurasi dengan deklarasi `format python` diharapkan berhasil diparsing.
 2. Konfigurasi dengan deklarasi `format java` ditolak karena tidak sesuai dengan grammar.
 
 Pengujian tersebut membuktikan bahwa parser dapat mengenali deklarasi bahasa yang sesuai dan menolak deklarasi bahasa yang tidak dikenali.
