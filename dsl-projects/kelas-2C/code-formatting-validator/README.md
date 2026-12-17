@@ -27,8 +27,8 @@ Proyek ini dirancang untuk mengembangkan Domain-Specific Language (DSL) yang mem
 - **Nama standar/praktik:** PEP 8 (Style Guide for Python Code).
 - **Sumber referensi:** [PEP 8 – Style Guide for Python Code](https://peps.python.org/pep-0008/)
 - **Ketentuan yang digunakan:**
-  1. Indentation menggunakan 4 spasi.
-  2. Maximum line length dengan batas awal 79 karakter.
+  1. Indentation menggunakan 4 spasi untuk setiap tingkat indentasi.
+  2. Panjang baris kode maksimal (Maximum line length) 79 karakter.
   3. Trailing whitespace tidak diperbolehkan.
 - **Alasan pemilihan acuan:** PEP 8 merupakan panduan gaya penulisan kode Python yang relevan dengan tujuan proyek, yaitu membantu menjaga konsistensi formatting source code.
 
