@@ -54,7 +54,16 @@ Maximum Line Length membatasi panjang setiap baris kode maksimal 79 karakter. Ba
 
 ### 2.3 Trailing Whitespace
 
-Trailing Whitespace merupakan karakter spasi atau tab yang terdapat setelah karakter terakhir pada suatu baris. Aturan ini tidak memperbolehkan adanya whitespace di akhir baris.
+Trailing Whitespace merupakan karakter spasi atau tab yang terdapat setelah karakter terakhir pada suatu baris.
+
+Pengaturan `trailing_whitespace` memiliki dua nilai:
+
+| Nilai | Arti |
+|---|---|
+| `false` | Whitespace di akhir baris tidak diperbolehkan. |
+| `true` | Whitespace di akhir baris diperbolehkan. |
+
+Kedua nilai tersebut merupakan pilihan konfigurasi yang valid, tetapi menghasilkan perilaku validator yang berbeda.
 
 ## 3. Rancangan Grammar DSL
 
@@ -100,6 +109,8 @@ Penjelasan setiap aturan grammar:
 | `%import common.WS` | Menggunakan token whitespace bawaan Lark. |
 | `%ignore WS` | Mengabaikan whitespace selama proses parsing. |
 
+Penggunaan `rule+` berarti konfigurasi harus memiliki minimal satu aturan formatting. Namun, grammar tersebut belum memastikan bahwa seluruh tiga aturan wajib telah didefinisikan. Pemeriksaan kelengkapan aturan dilakukan melalui semantic analysis.
+
 Grammar tersebut digunakan oleh parser untuk mengenali konfigurasi DSL berdasarkan struktur sintaks yang telah ditentukan.
 
 ## 4. Rancangan Semantic Analysis
@@ -121,6 +132,8 @@ Memastikan nilai yang diberikan pada setiap aturan sesuai dengan ketentuan.
 | Trailing Whitespace | `true` | Valid |
 | Trailing Whitespace | `false` | Valid |
 
+Nilai `true` dan `false` sama-sama valid untuk aturan trailing whitespace karena keduanya menentukan pilihan perilaku validator.
+
 ### 4.2 Pemeriksaan Aturan Duplikat
 
 Memastikan setiap aturan formatting tidak dideklarasikan lebih dari satu kali dalam satu konfigurasi.
@@ -137,6 +150,8 @@ Memastikan seluruh aturan wajib telah didefinisikan dalam konfigurasi, yaitu:
 
 Apabila salah satu aturan tersebut tidak tersedia, konfigurasi dinyatakan tidak lengkap.
 
+Pemeriksaan nilai, duplikasi, dan kelengkapan tersebut merupakan bagian dari rancangan semantic analysis yang belum diimplementasikan.
+
 ## 5. Alur Kerja DSL
 
 Proses kerja Code Formatting Validator DSL dirancang melalui tahapan berikut:
@@ -147,11 +162,11 @@ Proses kerja Code Formatting Validator DSL dirancang melalui tahapan berikut:
 
 2. **Proses Parsing**
 
-   Parser Lark membaca konfigurasi dan memeriksa kesesuaian sintaks berdasarkan grammar yang telah dibuat.
+   Parser Lark membaca konfigurasi dan memeriksa kesesuaian sintaks berdasarkan grammar yang telah dibuat. Tahap parsing konfigurasi sudah diimplementasikan dan diuji.
 
 3. **Semantic Analysis**
 
-   Konfigurasi yang berhasil diparsing diperiksa kembali untuk memastikan nilai, kelengkapan, dan deklarasi aturan sudah sesuai.
+   Konfigurasi yang berhasil diparsing diperiksa kembali untuk memastikan nilai, kelengkapan, dan deklarasi aturan sudah sesuai. Tahap ini masih berupa rancangan.
 
 4. **Membaca Source Code Python**
 
@@ -159,13 +174,15 @@ Proses kerja Code Formatting Validator DSL dirancang melalui tahapan berikut:
 
 5. **Validasi Formatting**
 
-   Program memeriksa source code berdasarkan aturan indentation, maximum line length, dan trailing whitespace.
+   Program memeriksa source code berdasarkan aturan indentation, maximum line length, dan trailing whitespace. Validasi ketiga aturan formatting belum selesai diimplementasikan.
 
 6. **Menampilkan Hasil Validasi**
 
    Program menampilkan informasi apakah source code sudah sesuai atau masih memiliki pelanggaran formatting.
 
 ## 6. Contoh Skenario Penggunaan
+
+Contoh berikut menggambarkan hasil yang diharapkan dari sistem setelah seluruh tahap validasi diimplementasikan.
 
 ### 6.1 Konfigurasi Valid
 
@@ -181,7 +198,7 @@ format python {
 
 **Hasil yang diharapkan:**
 
-Konfigurasi diterima karena memiliki struktur sintaks yang sesuai dan seluruh aturan wajib telah didefinisikan dengan nilai yang valid.
+Konfigurasi diterima karena memiliki struktur sintaks yang sesuai, seluruh aturan wajib telah didefinisikan, dan nilai aturannya memenuhi ketentuan DSL.
 
 ### 6.2 Bahasa Tidak Dikenali
 
@@ -197,4 +214,46 @@ format java {
 
 **Hasil yang diharapkan:**
 
-Konfigurasi ditolak pada proses parsing karena grammar hanya
+Konfigurasi ditolak pada proses parsing karena grammar hanya menerima deklarasi bahasa Python.
+
+### 6.3 Nilai Indentation Tidak Valid
+
+**Input:**
+
+```text
+format python {
+    indentation: spaces 0
+    max_line_length: 79
+    trailing_whitespace: false
+}
+```
+
+**Hasil yang diharapkan:**
+
+Konfigurasi dapat dikenali secara sintaks, tetapi ditolak pada tahap semantic analysis karena jumlah spasi indentation harus bernilai positif.
+
+### 6.4 Aturan Tidak Lengkap
+
+**Input:**
+
+```text
+format python {
+    indentation: spaces 4
+    max_line_length: 79
+}
+```
+
+**Hasil yang diharapkan:**
+
+Konfigurasi dapat dikenali secara sintaks, tetapi ditolak pada tahap semantic analysis karena aturan trailing whitespace belum didefinisikan.
+
+### 6.5 Pengujian Parser yang Telah Dilakukan
+
+Pada pengujian awal menggunakan Lark, terdapat dua konfigurasi yang diuji:
+
+1. Konfigurasi dengan deklarasi `format python` berhasil diparsing.
+2. Konfigurasi dengan deklarasi `format java` ditolak karena tidak sesuai dengan grammar.
+
+Pengujian tersebut membuktikan bahwa parser dapat mengenali deklarasi bahasa yang sesuai dan menolak deklarasi bahasa yang tidak dikenali.
+
+Pengujian semantic analysis dan validasi formatting source code masih memerlukan implementasi lebih lanjut.
