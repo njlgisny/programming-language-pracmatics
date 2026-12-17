@@ -55,7 +55,7 @@ DSL ini dirancang untuk digunakan oleh pengguna yang ingin menentukan aturan for
 **Contoh rancangan sintaks:**
 
 ```
-plaintext
+text
 format python {
     indentation: spaces 4
     max_line_length: 79
